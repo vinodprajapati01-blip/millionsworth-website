@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Stories | Millionsworth Financial Services</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ==========================================
+           GLOBAL FOOTER STYLES (Carried over from global structure)
+           ========================================== */
+        .pre-footer-cta { padding: 40px 20px 100px; background-color: #fcfaf5; text-align: center; border-top: 1px solid #eaeaea; }
+        .pre-footer-cta h2 { font-family: 'Playfair Display', serif; font-size: 46px; color: var(--color-primary); margin-bottom: 20px; line-height: 1.2; }
+        .pre-footer-cta p { font-size: 19px; color: #555; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        .pre-footer-cta .btn-accent-solid { padding: 18px 45px; font-size: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease; }
+        .pre-footer-cta .btn-accent-solid:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(251, 188, 5, 0.25); }
+
+        .site-footer-dark { background: linear-gradient(180deg, #101a2e 0%, var(--color-primary) 100px); border-top: 1px solid rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.75); padding: 95px 20px 65px; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .site-footer-dark a { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: all 0.2s ease; }
+        .footer-dark-grid { display: grid; grid-template-columns: 320px 1.4fr 0.7fr 1.3fr 0.9fr; gap: 25px; max-width: 1250px; margin: 0 auto 50px; align-items: start; }
+        .footer-dark-col h4 { font-family: 'Playfair Display', serif; font-size: 17px; color: #fff; margin-bottom: 25px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; margin-top: 0; }
+        
+        .footer-brand-lockup { position: relative; margin-bottom: 35px; display: block; margin-top: 0; }
+        .brand-icon-gold { position: absolute; top: -60px; left: 0; width: 64px; height: 64px; border-radius: 6px; object-fit: contain; }
+        .bt-main { font-family: 'Playfair Display', serif; font-size: 35px; color: #fff; line-height: 0.8; font-weight: 600; display: block; }
+        .bt-sub { font-family: 'Inter', sans-serif; font-size: 21px; color: #b3b3b3; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; display: block; margin-top: 2px; }
+        .bt-arn { font-family: 'Inter', sans-serif; font-size: 9px; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-top: 4px; }
+        
+        .footer-brand-text { font-size: 14px; line-height: 1.8; color: rgba(255, 255, 255, 0.8); max-width: 95%; margin-bottom: 35px; }
+        .footer-editorial-quote { border-left: 2px solid var(--color-accent); padding: 2px 0 2px 20px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: #fff; line-height: 1.6; opacity: 0.95; max-width: 95%; margin-bottom: 35px; }
+        .footer-closing-statement { font-family: 'Inter', sans-serif; font-size: 13px; color: rgba(255,255,255,0.45); font-weight: 600; letter-spacing: 0.3px; max-width: 95%; }
+
+        .footer-nav-list { list-style: none; padding: 0; margin: 0; }
+        .footer-nav-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 0; }
+        .footer-nav-list li:first-child { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .footer-nav-list a { position: relative; font-size: 14px; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; width: 100%; transition: all 0.2s ease; white-space: nowrap; }
+        .footer-nav-list a::after { color: var(--color-accent); font-family: 'Inter', sans-serif; font-size: 16px; transition: transform 0.2s ease; }
+        .footer-nav-list a:hover { color: var(--color-accent); }
+        .footer-nav-list a:hover::after { transform: translateX(4px); }
+
+        .footer-contact-list { list-style: none; padding: 0; margin: 0; }
+        .footer-contact-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 16px 0; margin-bottom: 0; }
+        .footer-contact-list li:first-child { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .fc-heading { display: flex; align-items: center; gap: 8px; color: #fff; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 6px; }
+        .fc-icon { color: var(--color-accent); width: 17px; height: 17px; flex-shrink: 0; display: block; transform: translateY(-1px); }
+        .fc-text { display: block; color: rgba(255,255,255,0.7); font-size: 13.5px; line-height: 1.6; padding-left: 25px; }
+
+        .footer-social-subtext { font-size: 13.5px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 24px; max-width: 145px; }
+        .footer-social-grid { display: grid; grid-template-columns: repeat(2, 50px); gap: 10px; }
+        .footer-social-btn { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); transition: all 0.2s ease; }
+        .footer-social-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; transition: all 0.2s ease; }
+        .footer-social-btn:hover { background-color: transparent; border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-3px); }
+        .footer-social-btn:hover svg { stroke: var(--color-accent); fill: var(--color-accent); }
+
+        .footer-dark-bottom { text-align: center; width: 100%; max-width: 1300px; margin: 40px auto 0; border-top: 1px solid rgba(251, 188, 5, 0.3); padding-top: 30px; }
+        .footer-bottom-row-1 { font-size: 13.5px; color: rgba(255, 255, 255, 0.8); font-weight: 500; margin-bottom: 12px; }
+        .footer-bottom-row-2 { font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-bottom: 25px; }
+        .footer-bottom-row-2 a { color: rgba(255, 255, 255, 0.6); transition: color 0.2s ease; }
+        .footer-bottom-row-2 a:hover { color: var(--color-accent); }
+        .footer-bottom-row-2 .dot { margin: 0 12px; color: rgba(255, 255, 255, 0.2); }
+        .footer-regulatory { font-size: 12px; color: rgba(255, 255, 255, 0.4); line-height: 1.8; max-width: 750px; margin: 0 auto; }
+
+        @media (max-width: 1250px) { .footer-dark-grid { grid-template-columns: 2.2fr 1.2fr 1fr 1fr; gap: 30px; } .col-social { grid-column: span 4; margin-top: 10px; } .footer-social-subtext { max-width: 100%; } .footer-social-grid { display: flex; } }
+        @media (max-width: 992px) { .footer-dark-grid { grid-template-columns: 1fr 1fr; gap: 50px; } .col-social { grid-column: span 2; } .brand-icon-gold { position: static; margin: 0 auto 20px; } .footer-brand-lockup { align-items: center; text-align: center; margin-top: 0; } .footer-brand-text, .footer-editorial-quote, .footer-closing-statement { text-align: center; margin-left: auto; margin-right: auto; } .footer-editorial-quote { border-left: none; border-top: 2px solid var(--color-accent); padding-left: 0; padding-top: 20px; } .footer-dark-col { text-align: center; } .fc-heading { justify-content: center; } .fc-text { padding-left: 0; } .footer-nav-list a { white-space: normal; } .footer-social-grid { justify-content: center; } }
+        @media (max-width: 768px) { .footer-dark-grid { grid-template-columns: 1fr; gap: 50px; } .col-social { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         NAVIGATION
+         ========================================== -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="brand-logo">
+                <img src="assets/logo/logo.png" alt="Millionsworth Financial Services" class="brand-logo-img">
+            </a>
+            <nav class="nav-links">
+                <a href="index.html#life-stages">Life Stages</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="our-philosophy.html">About</a>
+                <a href="client-stories.html">Client Stories</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <a href="book-review.html" class="btn btn-accent">
+                Start My Life Stage Review
+            </a>
+        </div>
+    </header>
+
+   <main id="main-content">
+        
+        <!-- BREADCRUMBS -->
+        <div class="story-breadcrumbs animate-up">
+            <div class="container">
+                <a href="index.html">Home</a> <span class="divider">&rsaquo;</span>
+                <a href="client-stories.html">Client Stories</a> <span class="divider">&rsaquo;</span>
+                <span class="current">Finding Focus</span>
+            </div>
+        </div>
+        
+        <!-- ==========================================
+             JOURNAL HERO
+             ========================================== -->
+        <section class="story-hero">
+            <div class="container">
+                <div class="story-hero-grid">
+                    <div class="story-hero-content">
+                        <div class="story-meta animate-up">
+                            <span class="journey-badge" style="color: var(--color-accent); font-weight: 600; letter-spacing: 2px;">Volume 01 — Finding Focus</span>
+                            <span class="read-time"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 8 min read</span>
+                        </div>
+                        
+                        <h1 class="animate-up delay-1">Finding Focus</h1>
+                        <p class="story-hero-subtitle animate-up delay-2">How disciplined financial planning replaced the anxiety of the market with the confidence of a framework.</p>
+                    </div>
+
+                    <div class="story-hero-visual animate-slide-left">
+                        <div class="visual-canvas">
+                            <div class="abstract-circle"></div>
+                            <div class="story-icon-large">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             EDITORIAL NARRATIVE (VOLUME 01)
+             ========================================== -->
+        <article class="story-article">
+            
+            <!-- MEET THE PROTAGONIST -->
+            <section class="journal-chapter bg-cream">
+                <div class="story-container">
+                    <div class="profile-grid animate-up">
+                        <div class="profile-details">
+                            <span class="chapter-number">Meet The Protagonist</span>
+                            <h2 class="profile-name">Rahul</h2>
+                            
+                            <ul class="profile-list">
+                                <li><span class="p-label">Age</span> <span class="p-value">29</span></li>
+                                <li><span class="p-label">Profession</span> <span class="p-value">Software Engineer</span></li>
+                                <li><span class="p-label">Life Stage</span> <span class="p-value">Young Professional</span></li>
+                                <li><span class="p-label">Lives</span> <span class="p-value">Mumbai</span></li>
+                                <li><span class="p-label">Favourite Weekend</span> <span class="p-value">Meeting friends over coffee and exploring new places.</span></li>
+                            </ul>
+
+                            <div class="profile-quote">
+                                <strong>Biggest Financial Concern:</strong>
+                                "I don't know whether I'm making the right financial decisions."
+                            </div>
+                            
+                            <div class="profile-dream mt-20">
+                                <strong>The Dream:</strong> To build long-term financial independence without sacrificing today's lifestyle.
+                            </div>
+                        </div>
+
+                        <!-- Premium Artwork: Portrait -->
+                        <div class="editorial-artwork">
+                            <img src="assets/images/journal-v1-profile.png" alt="Rahul sitting at a cafe" class="journal-illustration">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER ONE -->
+            <section class="journal-chapter bg-white relative-section">
+                <div class="story-container">
+                    
+                    <div class="chapter-divider animate-up">
+                        <span class="chapter-number">Chapter One</span>
+                        <h2 class="chapter-title">The Noise</h2>
+                        <div class="chapter-line"></div>
+                    </div>
+                    
+                    <p class="animate-up mt-40">A Saturday morning in Mumbai.</p>
+                    
+                    <p class="animate-up">Rahul sits at his favourite corner table in a Bandra café. His cappuccino has been sitting untouched for twenty minutes. His phone is resting on the table, periodically buzzing with notifications about market openings, quarterly earnings, and global interest rates.</p>
+
+                    <p class="animate-up">He has just watched three consecutive investment videos on YouTube. Instead of feeling confident, he feels entirely paralyzed.</p>
+
+                    <!-- Premium Artwork: The Overwhelm -->
+                    <div class="editorial-artwork animate-fade-in my-60">
+                        <img src="assets/images/journal-v1-noise.png" alt="Information overload and market noise" class="journal-illustration">
+                    </div>
+
+                    <p class="animate-up">Two weeks ago, Rahul received his first meaningful annual bonus. Alongside a recent promotion to Senior Developer, his monthly income had finally crossed a threshold where he wasn't just saving what was left over—he was actively accumulating capital. For the first time in his twenty-nine years, he had enough money to make decisions that mattered.</p>
+                    
+                    <p class="animate-up">He knew he needed to invest. So, he did what most intelligent people do: he gathered information. But the modern financial world doesn't offer information. It offers noise. One influencer told him to put everything into index funds. A colleague at work swore by aggressive small-cap funds.</p>
+
+                    <p class="animate-up"><em>"I’m up thirty percent this year,"</em> his friend had casually mentioned over lunch on Thursday. <em>"You're losing money if you're just sitting in cash."</em></p>
+
+                    <p class="animate-up">Rahul closed his laptop, rubbing his temples. He saved thirty percent of his salary. He was doing everything right, yet every time the market dipped, he felt a knot of anxiety. Every time it rallied, he felt the sharp sting of missing out.</p>
+
+                </div>
+            </section>
+
+            <!-- CHAPTER TWO -->
+            <section class="journal-chapter bg-cream relative-section">
+                <div class="story-container">
+                    
+                    <div class="chapter-divider animate-up">
+                        <span class="chapter-number">Chapter Two</span>
+                        <h2 class="chapter-title">The Questions Nobody Asked</h2>
+                        <div class="chapter-line"></div>
+                    </div>
+                    
+                    <p class="animate-up mt-40">The psychological burden of unguided wealth is rarely discussed. We are taught how to earn money, but rarely how to live with it.</p>
+                    
+                    <p class="animate-up">For the next six months, Rahul existed in a state of financial purgatory. He started two SIPs, stopped them a month later after reading a negative economic forecast, and moved the money into a fixed deposit. He downloaded three different portfolio tracking apps. He was spending more time managing his confusion than he was enjoying his life.</p>
+                    
+                    <div class="margin-note left-note">
+                        We seek returns, but we crave reassurance.
+                    </div>
+
+                    <p class="animate-up">The problem wasn't a lack of intelligence. The problem was that Rahul was trying to solve a twenty-year puzzle using daily news headlines as his compass.</p>
+
+                </div>
+            </section>
+
+            <!-- THE MASTER PULL QUOTE (The Emotional Centerpiece) -->
+            <section class="editorial-full-width animate-fade-in" style="background-color: #ffffff;">
+                <div class="container">
+                    <blockquote class="master-pull-quote">
+                        "The problem wasn't that Rahul didn't know enough about investing.<br><br>The problem was that he was trying to answer investment questions before answering life questions."
+                    </blockquote>
+                </div>
+            </section>
+
+            <!-- CHAPTER THREE -->
+            <section class="journal-chapter bg-white relative-section">
+                <div class="story-container">
+                    
+                    <div class="chapter-divider animate-up">
+                        <span class="chapter-number">Chapter Three</span>
+                        <h2 class="chapter-title">The Conversation</h2>
+                        <div class="chapter-line"></div>
+                    </div>
+
+                    <p class="animate-up mt-40">When Rahul first sat down with us at Millionsworth, the tension in his shoulders was visible. He immediately pulled out his phone, ready to show us his scattered portfolio and a list of macroeconomic worries he had compiled.</p>
+                    
+                    <p class="animate-up">We asked him to put the phone away.</p>
+
+                    <!-- Premium Artwork: The Conversation -->
+                    <div class="editorial-artwork animate-fade-in my-60">
+                        <img src="assets/images/journal-v1-conversation.png" alt="Two chairs across a small table. A notebook, a pen, two coffee cups." class="journal-illustration">
+                    </div>
+
+                    <p class="animate-up">"Forget investments for a moment," we said. "Tell us... what kind of life are you trying to build?"</p>
+                    
+                    <p class="animate-up">He blinked, caught off guard. Nobody in the financial videos had ever asked him that. We didn't look at charts. We didn't debate mutual funds. Instead, we spent the next hour mapping out the human being sitting across the table.</p>
+
+                    <div class="journal-insight animate-up my-60">
+                        <h4 class="insight-heading">Millionsworth Insight</h4>
+                        <p>Most financial mistakes are not caused by choosing the wrong investment. They happen because important financial decisions are made before understanding the life those investments are meant to support.</p>
+                    </div>
+
+                    <p class="animate-up">We talked about his parents in Pune, and his quiet desire to ensure they had a medical safety net. We talked about his career, and how he occasionally dreamed of taking a six-month sabbatical to try building a startup. We talked about his hesitation to buy real estate in Mumbai because he wasn't sure he wanted to stay in the city forever.</p>
+
+                </div>
+            </section>
+
+            <!-- CHAPTER FOUR -->
+            <section class="journal-chapter bg-cream relative-section">
+                <div class="story-container">
+                    
+                    <div class="chapter-divider animate-up">
+                        <span class="chapter-number">Chapter Four</span>
+                        <h2 class="chapter-title">Building a Financial Life</h2>
+                        <div class="chapter-line"></div>
+                    </div>
+
+                    <p class="animate-up mt-40">The psychological shift in Rahul was immediate. The abstract concept of "beating the market" evaporated, replaced by a concrete, deeply personal architecture for his future.</p>
+
+                    <!-- Premium Artwork: The Notebook -->
+                    <div class="editorial-artwork animate-fade-in my-60">
+                        <img src="assets/images/journal-v1-blueprint.png" alt="A notebook with life goals written down" class="journal-illustration">
+                    </div>
+
+                    <p class="animate-up">For Rahul, the actual financial plan didn't feel like a corporate strategy handed down by an expert. It felt like a mirror reflecting the conversation we just had. Once his life was mapped out, the math simply followed.</p>
+
+                    <!-- Cinematic Life-Stage Timeline -->
+                    <div class="cinematic-timeline animate-up my-60">
+                        
+                        <div class="ct-item">
+                            <div class="ct-year">Age 29</div>
+                            <div class="ct-node"></div>
+                            <div class="ct-content">
+                                <h4>Protection & Mobility</h4>
+                                <p>Secured a robust emergency fund equivalent to nine months of expenses, explicitly giving him the freedom to take a career sabbatical if he chose to.</p>
+                            </div>
+                        </div>
+
+                        <div class="ct-item">
+                            <div class="ct-year">Age 30</div>
+                            <div class="ct-node"></div>
+                            <div class="ct-content">
+                                <h4>Family Safety Net</h4>
+                                <p>Ring-fenced biological risks with comprehensive health insurance for himself and his parents in Pune, completely insulating his wealth from medical emergencies.</p>
+                            </div>
+                        </div>
+
+                        <div class="ct-item">
+                            <div class="ct-year">Age 32-35</div>
+                            <div class="ct-node"></div>
+                            <div class="ct-content">
+                                <h4>The Flexibility Fund</h4>
+                                <p>Directed medium-term SIPs into lower-volatility assets, creating a pool of capital that could act as a down payment for a home, should he decide to settle.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="ct-item">
+                            <div class="ct-year">Age 50+</div>
+                            <div class="ct-node"></div>
+                            <div class="ct-content">
+                                <h4>Financial Independence</h4>
+                                <p>Allocated the remainder into long-term equity compounding, money that was strictly forbidden from being checked or worried about for the next two decades.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER FIVE -->
+            <section class="journal-chapter bg-white relative-section">
+                <div class="story-container">
+                    
+                    <div class="chapter-divider animate-up">
+                        <span class="chapter-number">Chapter Five</span>
+                        <h2 class="chapter-title">Six Months Later</h2>
+                        <div class="chapter-line"></div>
+                    </div>
+
+                    <p class="animate-up mt-40">Six months into his new financial plan, global markets experienced a sudden, sharp 8% correction over two weeks. In the past, this would have sent Rahul scrambling for his phone. He would have messaged his friends, scoured YouTube for answers, and agonized over whether to sell.</p>
+                    
+                    <p class="animate-up">This time, he still sat in the same café in Bandra. His phone still buzzed with market notifications.</p>
+
+                    <p class="animate-up">The difference was, he simply swiped them away.</p>
+                    
+                    <!-- Premium Artwork: The Walk -->
+                    <div class="editorial-artwork animate-fade-in my-60">
+                        <img src="assets/images/journal-v1-peace.png" alt="Rahul walking confidently outside" class="journal-illustration">
+                    </div>
+                    
+                    <p class="animate-up">Because he knew his short-term money was safe in emergency reserves, and because he knew his long-term money wasn't needed for another twenty years, the market correction was intellectually interesting to him, but emotionally irrelevant. He didn't need to react.</p>
+
+                    <p class="animate-up">His life had not magically become free from uncertainty. But it had become remarkably clear. He reclaimed the hours he used to spend agonizing over funds, and redirected that mental energy back into his career, his weekend coffees, and his life.</p>
+                    
+                    <p class="animate-up">He had finally gained true financial confidence. Not because the markets became easier to predict, but because his investments finally supported his life—instead of controlling it.</p>
+
+                </div>
+            </section>
+
+            <!-- THE MILLIONSWORTH PERSPECTIVE -->
+            <section class="story-section animate-up py-60 bg-cream" style="border-top: 1px solid #eaeaea;">
+                <div class="story-container text-center">
+                    <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 3px; color: var(--color-accent); margin-bottom: 20px; font-weight: 700;">The Millionsworth Perspective</h4>
+                    <p style="font-size: 24px; line-height: 1.6; color: var(--color-primary); font-family: var(--font-heading); margin-bottom: 0; max-width: 700px; margin: 0 auto;">Financial planning is often misunderstood as the search for better investments. At Millionsworth, we believe it is something much deeper. It is the discipline of making financial decisions that continue to make sense through changing markets, changing careers, and changing stages of life.</p>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- ==========================================
+             STORY REFLECTION & CTA
+             ========================================== -->
+        
+        <!-- NEW: Pre-CTA Reflective Transition -->
+        <section class="reflective-prompts animate-up py-60 bg-white">
+            <div class="story-container text-center">
+                <h3 style="font-family: var(--font-heading); font-size: 32px; color: var(--color-primary); margin-bottom: 40px;">Which part of Rahul's story felt familiar?</h3>
+                
+                <ul style="list-style: none; padding: 0; margin: 0 auto 40px auto; max-width: 600px; text-align: left;">
+                    <li style="font-size: 18px; color: #4a5568; margin-bottom: 20px; padding-left: 30px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--color-accent); font-size: 20px;">✓</span> 
+                        Have you ever delayed investing because you were afraid of making the wrong decision?
+                    </li>
+                    <li style="font-size: 18px; color: #4a5568; margin-bottom: 20px; padding-left: 30px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--color-accent); font-size: 20px;">✓</span> 
+                        Do you sometimes feel overwhelmed by conflicting financial advice?
+                    </li>
+                    <li style="font-size: 18px; color: #4a5568; padding-left: 30px; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--color-accent); font-size: 20px;">✓</span> 
+                        Are your investments genuinely aligned with the life you're trying to build?
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="story-cta animate-up pt-40" style="padding-top: 40px; background: var(--color-bg);">
+            <div class="container text-center">
+                <h2 style="font-family: var(--font-heading); font-size: 42px; color: var(--color-primary);">Every financial journey is different.</h2>
+                <p class="cta-subtitle">Yours begins with understanding your life.</p>
+                <a href="book-review.html" class="btn btn-accent-solid mt-40">Book Your Life Stage Financial Review&trade;</a>
+            </div>
+            
+            <div class="privacy-note">
+                <div class="story-container">
+                    <p><strong>Privacy Note:</strong> This journal entry is a composite narrative inspired by real client experiences. Names, specific circumstances, and identifying details have been modified to protect strict client confidentiality while preserving the core financial planning insights and behavioral lessons.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="site-footer-dark">
+        <div class="footer-dark-grid">
+            
+            <div class="footer-dark-col">
+                <div class="footer-brand-lockup">
+                    <img src="assets/images/logo-icon.jpg" class="brand-icon-gold" alt="Millionsworth Icon">
+                    <div class="brand-text-white">
+                        <span class="bt-main">Millionsworth</span>
+                        <span class="bt-sub">Financial Services</span>
+                        <span class="bt-arn">AMFI Registered Mutual Fund Distributor | ARN - 171940</span>
+                    </div>
+                </div>
+                <p class="footer-brand-text">Helping individuals and families make thoughtful financial decisions through meaningful financial conversations.</p>
+                <div class="footer-editorial-quote">
+                    "We begin by understanding your life before discussing financial products."
+                </div>
+                <div class="footer-closing-statement">
+                    Meaningful financial conversations for every stage of life.
+                </div>
+            </div>
+
+            <div class="footer-dark-col">
+                <h4>Life Stages</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="young-professional.html">Young Professional</a></li>
+                    <li><a href="shared-responsibilities.html">Shared Responsibilities</a></li>
+                    <li><a href="growing-family.html">Growing Family</a></li>
+                    <li><a href="building-lasting-wealth.html">Building Lasting Wealth</a></li>
+                    <li><a href="preparing-for-financial-independence.html">Preparing for Financial Independence</a></li>
+                    <li><a href="living-financial-independence.html">Living Financial Independence</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-dark-col">
+                <h4>Explore</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="our-philosophy.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="book-review.html">Book Review</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-dark-col">
+                <h4>Visit Us</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            Office
+                        </strong>
+                        <span class="fc-text">404-C, Rilletta CHS,<br> CASA Rio Gold, Palava City,<br>Nilje, Dombivli East, Thane,<br>Maharashtra 421204</span>
+                    </li>
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            Call
+                        </strong>
+                        <span class="fc-text"><a href="tel:+919833026555">+91 98330 26555</a></span>
+                    </li>
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            Email
+                        </strong>
+                        <span class="fc-text"><a href="mailto:support@millionsworth.com">support@millionsworth.com</a></span>
+                    </li>
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            Office Hours
+                        </strong>
+                        <span class="fc-text">Mon – Sat: 9:30 AM – 6:30 PM<br>Sunday: Closed</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-dark-col col-social">
+                <h4>Follow Millionsworth</h4>
+                <p class="footer-social-subtext">Insights, market perspectives and financial education.</p>
+                <div class="footer-social-grid">
+                    <a href="https://www.linkedin.com/company/millionsworth-financial-services/" target="_blank" class="footer-social-btn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@Millionsworth" target="_blank" class="footer-social-btn" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    </a>
+                    <a href="https://www.instagram.com/millionsworth_fs/" target="_blank" class="footer-social-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://www.facebook.com/millionsworthfinancialservices/" target="_blank" class="footer-social-btn" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="https://share.google/RLvDdmv9vUp8gY1SJ" target="_blank" class="footer-social-btn" aria-label="Google Business">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-dark-bottom">
+            <div class="footer-bottom-row-1">
+                &copy; 2026 Millionsworth Financial Services
+            </div>
+            <div class="footer-bottom-row-2">
+                <a href="privacy.html">Privacy Policy</a> <span class="dot">&bull;</span> <a href="terms.html">Terms & Conditions</a> <span class="dot">&bull;</span> <a href="disclaimer.html">Disclaimer</a>
+            </div>
+            <div class="footer-regulatory">
+                Millionsworth Financial Services is an AMFI Registered Mutual Fund Distributor. Mutual fund investments are subject to market risks. Please read all scheme related documents carefully before investing.<br>
+                ARN: 171940
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Script -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

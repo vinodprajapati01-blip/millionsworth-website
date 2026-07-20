@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Review | Millionsworth Financial Services</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body>
+
+    <!-- ==========================================
+         NAVIGATION
+         ========================================== -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="brand-logo">
+                <img src="assets/logo/logo.png" alt="Millionsworth Financial Services" class="brand-logo-img">
+            </a>
+            <nav class="nav-links">
+                <a href="index.html#life-stages">Life Stages</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="our-philosophy.html">About</a>
+                <a href="client-stories.html">Client Stories</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <a href="book-review.html" class="btn btn-accent active">
+                Start My Life Stage Review
+            </a>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ==========================================
+             SECTION 1: HERO & BOOKING FORM
+             ========================================== -->
+        <section class="booking-hero">
+            <div class="booking-grid">
+                
+                <div class="booking-text animate-up visible">
+                    <p class="overline-text">BOOK YOUR REVIEW</p>
+                    <h1>Start Your Life Stage Financial Review™</h1>
+                    <p class="subtitle">Every meaningful financial plan begins with understanding your life.<br><br>Schedule a complimentary Life Stage Financial Review™ and let's discuss your priorities, responsibilities and future aspirations before discussing financial solutions.</p>
+                    
+                    <div class="reassurance-panel animate-up delay-1 visible">
+                        <h4>What to Expect</h4>
+                        <ul class="reassurance-list">
+                            <li>
+                                <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                                A 60-minute conversation
+                            </li>
+                            <li>
+                                <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+                                Personalised discussion
+                            </li>
+                            <li>
+                                <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+                                No obligation
+                            </li>
+                            <li>
+                                <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
+                                Life-stage focused
+                            </li>
+                            <li>
+                                <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                                Practical next steps
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="booking-form-wrapper animate-up delay-2 visible">
+                    <div class="booking-form-card" id="form-container">
+                        <form id="appointment-form" class="booking-form">
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fname">First Name</label>
+                                    <input type="text" id="fname" required placeholder="John">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lname">Last Name</label>
+                                    <input type="text" id="lname" required placeholder="Doe">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required placeholder="john@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required placeholder="+91">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Preferred Meeting Mode</label>
+                                <div class="meeting-mode-options">
+                                    <div class="mode-option">
+                                        <input type="radio" id="mode-inperson" name="meeting_mode" value="In-person" checked>
+                                        <label for="mode-inperson" class="mode-label">In-person</label>
+                                    </div>
+                                    <div class="mode-option">
+                                        <input type="radio" id="mode-online" name="meeting_mode" value="Online">
+                                        <label for="mode-online" class="mode-label">Online</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="date">Preferred Date</label>
+                                    <input type="date" id="date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="time">Preferred Time</label>
+                                    <select id="time" required>
+                                        <option value="" disabled selected>Select time</option>
+                                        <option value="Morning">Morning (10 AM - 12 PM)</option>
+                                        <option value="Afternoon">Afternoon (1 PM - 4 PM)</option>
+                                        <option value="Evening">Evening (4 PM - 6 PM)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lifestage">Your Current Life Stage</label>
+                                <select id="lifestage" required>
+                                    <option value="" disabled selected>Select life stage</option>
+                                    <option value="Young Professional">Young Professional</option>
+                                    <option value="Shared Responsibilities">Shared Responsibilities</option>
+                                    <option value="Growing Family">Growing Family</option>
+                                    <option value="Building Lasting Wealth">Building Lasting Wealth</option>
+                                    <option value="Preparing for Financial Independence">Preparing for Financial Independence</option>
+                                    <option value="Living Financial Independence">Living Financial Independence</option>
+                                    <option value="Not Sure">Not Sure</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message (Optional)</label>
+                                <textarea id="message" placeholder="Is there a specific topic you'd like to discuss?"></textarea>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="btn btn-accent-solid btn-submit">Book My Complimentary Review</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION 2: REASSURANCE STRIP
+             ========================================== -->
+        <section class="reassurance-strip animate-up">
+            <div class="strip-container">
+                <div class="strip-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Complimentary Initial Review
+                </div>
+                <div class="strip-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    No Product Obligation
+                </div>
+                <div class="strip-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Personalised Conversation
+                </div>
+                <div class="strip-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Approximately 60 Minutes
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION 3: TIMELINE
+             ========================================== -->
+        <section class="timeline-section">
+            <div class="container">
+                <div class="booking-section-heading animate-up">
+                    <h2>What Happens After You Book?</h2>
+                </div>
+                
+                <div class="booking-timeline animate-up delay-1">
+                    <div class="v-step">
+                        <p>Choose your preferred date and time.</p>
+                        <span class="down-arrow">&darr;</span>
+                    </div>
+                    <div class="v-step">
+                        <p>We'll confirm your appointment.</p>
+                        <span class="down-arrow">&darr;</span>
+                    </div>
+                    <div class="v-step">
+                        <p>We'll understand your life and priorities.</p>
+                        <span class="down-arrow">&darr;</span>
+                    </div>
+                    <div class="v-step">
+                        <p>You'll leave with greater clarity and practical next steps.</p>
+                        <span class="down-arrow">&darr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION 4: PREPARATION
+             ========================================== -->
+        <section class="prep-section">
+            <div class="container">
+                <div class="booking-section-heading animate-up" style="margin-bottom: 40px;">
+                    <p class="overline-text prep-overline">PREPARATION</p>
+                    <h2 class="prep-title">Before You Attend</h2>
+                </div>
+                
+                <div class="prep-grid">
+                    <div class="prep-card animate-up delay-1">
+                        <div class="prep-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        </div>
+                        <h4>Bring any questions you have.</h4>
+                    </div>
+                    <div class="prep-card animate-up delay-2">
+                        <div class="prep-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <h4>Your spouse or partner is welcome.</h4>
+                    </div>
+                    <div class="prep-card animate-up delay-3">
+                        <div class="prep-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        </div>
+                        <h4>No financial documents are required.</h4>
+                    </div>
+                    <div class="prep-card animate-up delay-4">
+                        <div class="prep-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                        <h4>Relax—this is a conversation, not a sales meeting.</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION 5: FAQ ACCORDION
+             ========================================== -->
+        <section class="faq-section">
+            <div class="booking-section-heading animate-up">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-container animate-up delay-1">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Is the review complimentary?
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>Yes. We believe that understanding your life stage and building a relationship should always come before any commitments. Your initial Life Stage Financial Review™ is entirely complimentary.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        How long does it take?
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>The review typically takes about 60 minutes. This gives us ample time to understand your story, answer your questions, and discuss your financial priorities without rushing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Should my spouse attend?
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>Absolutely. If you share financial responsibilities and future goals, we highly encourage both of you to attend so we can build a plan that reflects your shared vision.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Will I receive product recommendations?
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>No. Our philosophy is simple: Life before products. We will not recommend any financial products during this initial conversation. Our focus is entirely on understanding your situation and outlining actionable priorities.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Do I need to bring financial documents?
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>No financial documents are required for this first meeting. We are here to talk about your life, your family, and your goals. We will guide you if any documents are needed later in the process.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Is there any obligation after the meeting?
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>None at all. You will leave the meeting with greater clarity and practical next steps. Whether you choose to implement them with us or on your own is completely up to you.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Can I choose an online meeting?
+                        <span class="icon">+</span>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            <p>Yes. You can select your preferred meeting mode (In-person or Online) directly in the booking form above to best suit your schedule and location.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION 6: TESTIMONIALS
+             ========================================== -->
+        <section id="testimonials-home" class="testimonials-home-alt">
+            <div class="container testimonials-container">
+                <div class="testimonials-header animate-up">
+                    <h2 class="testimonials-title">Trusted by Families. Verified on Google.</h2>
+                    <div class="testimonials-rating">
+                        <span class="testimonials-stars">⭐⭐⭐⭐⭐</span>
+                        <span>4.9 Rating • 22+ Google Reviews • </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="animate-up delay-1" id="reviewCarouselWrapper">
+                    <div id="reviewTrackHome">
+                        <!-- Cards injected via JS -->
+                    </div>
+                </div>
+
+                <div class="review-nav-wrapper animate-up delay-2">
+                    <button id="btn-review-prev" class="nav-arrow-btn" aria-label="Previous Review">←</button>
+                    <button id="btn-review-next" class="nav-arrow-btn" aria-label="Next Review">→</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SECTION 7: CONTEXTUAL LINKS & FINAL CTA
+             ========================================== -->
+        <section class="contextual-section animate-up">
+            <div class="contextual-navigation">
+                <span>Still wondering what happens during the review?</span>
+                <a href="how-it-works.html" class="contextual-link">
+                    See How It Works <span class="arrow">&rarr;</span>
+                </a>
+            </div>
+
+            <div class="trust-reminder">
+                <h2>Every recommendation begins with understanding your life—not selling financial products.</h2>
+            </div>
+        </section>
+
+        <section class="final-cta animate-up">
+            <div class="container">
+                <h2>Ready To Begin?</h2>
+                <p>We're looking forward to understanding your story and helping you make more confident financial decisions.</p>
+                <button id="btn-scroll-to-form" class="btn btn-accent-solid btn-large">Book My Complimentary Review</button>
+                <span class="cta-note">
+                    No obligation. No pressure. Just a meaningful financial conversation.
+                </span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="site-footer-dark">
+        <div class="footer-dark-grid">
+            
+            <div class="footer-dark-col">
+                <div class="footer-brand-lockup">
+                    <img src="assets/images/logo-icon.jpg" class="brand-icon-gold" alt="Millionsworth Icon">
+                    <div class="brand-text-white">
+                        <span class="bt-main">Millionsworth</span>
+                        <span class="bt-sub">Financial Services</span>
+                        <span class="bt-arn">AMFI Registered Mutual Fund Distributor | ARN - 171940</span>
+                    </div>
+                </div>
+                <p class="footer-brand-text">Helping individuals and families make thoughtful financial decisions through meaningful financial conversations.</p>
+                <div class="footer-editorial-quote">
+                    "We begin by understanding your life before discussing financial products."
+                </div>
+                <div class="footer-closing-statement">
+                    Meaningful financial conversations for every stage of life.
+                </div>
+            </div>
+
+            <div class="footer-dark-col">
+                <h4>Life Stages</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="young-professional.html">Young Professional</a></li>
+                    <li><a href="shared-responsibilities.html">Shared Responsibilities</a></li>
+                    <li><a href="growing-family.html">Growing Family</a></li>
+                    <li><a href="building-lasting-wealth.html">Building Lasting Wealth</a></li>
+                    <li><a href="preparing-for-financial-independence.html">Preparing for Financial Independence</a></li>
+                    <li><a href="living-financial-independence.html">Living Financial Independence</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-dark-col">
+                <h4>Explore</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="our-philosophy.html">About</a></li>
+                    <li><a href="client-stories.html">Client Stories</a></li> 
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="book-review.html">Book Review</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-dark-col">
+                <h4>Visit Us</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            Office
+                        </strong>
+                        <span class="fc-text">404-C, Rilletta CHS,<br> CASA Rio Gold, Palava City,<br>Nilje, Dombivli East, Thane,<br>Maharashtra 421204</span>
+                    </li>
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            Call
+                        </strong>
+                        <span class="fc-text"><a href="tel:+919833026555">+91 98330 26555</a></span>
+                    </li>
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            Email
+                        </strong>
+                        <span class="fc-text"><a href="mailto:support@millionsworth.com">support@millionsworth.com</a></span>
+                    </li>
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            Office Hours
+                        </strong>
+                        <span class="fc-text">Mon – Sat: 9:30 AM – 6:30 PM<br>Sunday: Closed</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-dark-col col-social">
+                <h4>Follow Millionsworth</h4>
+                <p class="footer-social-subtext">Insights, market perspectives and financial education.</p>
+                <div class="footer-social-grid">
+                    <a href="https://www.linkedin.com/company/millionsworth-financial-services/" target="_blank" class="footer-social-btn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@Millionsworth" target="_blank" class="footer-social-btn" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    </a>
+                    <a href="https://www.instagram.com/millionsworth_fs/" target="_blank" class="footer-social-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://www.facebook.com/millionsworthfinancialservices/" target="_blank" class="footer-social-btn" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="https://share.google/RLvDdmv9vUp8gY1SJ" target="_blank" class="footer-social-btn" aria-label="Google Business">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-dark-bottom">
+            <div class="footer-bottom-row-1">
+                &copy; 2026 Millionsworth Financial Services
+            </div>
+            <div class="footer-bottom-row-2">
+                <a href="privacy.html">Privacy Policy</a> <span class="dot">&bull;</span> <a href="terms.html">Terms & Conditions</a> <span class="dot">&bull;</span> <a href="disclaimer.html">Disclaimer</a>
+            </div>
+            <div class="footer-regulatory">
+                Millionsworth Financial Services is an AMFI Registered Mutual Fund Distributor. Mutual fund investments are subject to market risks. Please read all scheme related documents carefully before investing.<br>
+                ARN: 171940
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Script -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

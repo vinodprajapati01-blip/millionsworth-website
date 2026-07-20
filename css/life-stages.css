@@ -1,0 +1,234 @@
+/* ==========================================
+   LIFE STAGE SHARED COMPONENTS
+   (Master Template for all Life Stage pages)
+   ========================================== */
+
+/* Reusable Utility */
+.ls-overline {
+    color: var(--color-accent);
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-size: 13px;
+    display: block;
+}
+
+/* ==========================================
+   Hero 
+   ========================================== */
+.ls-hero { 
+    padding-top: 60px; /* Reduced from 100px to shift content upward */
+    padding-bottom: 40px; /* Reduced from 50px */
+    text-align: center; 
+}
+.ls-hero .section-header { 
+    max-width: 850px; 
+    margin: 0 auto 25px; /* Reduced from 30px */
+}
+.ls-hero .overline-text { 
+    font-size: 15px; 
+    color: var(--color-accent); 
+    font-weight: 600; 
+    letter-spacing: 2px; 
+    margin-bottom: 15px; 
+}
+.ls-hero h1 { 
+    font-family: var(--font-heading); 
+    font-size: 48px; 
+    color: var(--color-primary); 
+    margin-bottom: 25px; 
+    line-height: 1.2; 
+}
+.ls-hero .section-subtitle { 
+    font-size: 17.5px; 
+    color: #555; 
+    line-height: 1.7; 
+    max-width: 750px; 
+    margin: 0 auto; 
+}
+.ls-hero .btn-wrapper { 
+    margin-top: 30px; /* Reduced from 40px */
+}
+
+/* ==========================================
+   Journey Snapshot (Identity Anchor)
+   ========================================== */
+.ls-identity-anchor { 
+    padding: 45px 20px; /* Reduced from 60px */
+    background: #fafafa; 
+    text-align: center; 
+    border-top: 1px solid #eaeaea; 
+    border-bottom: 1px solid #eaeaea; 
+}
+.ls-identity-anchor h2 { 
+    font-family: var(--font-heading); 
+    font-size: 32px; 
+    color: var(--color-primary); 
+    max-width: 900px; 
+    margin: 0 auto; 
+    line-height: 1.4; 
+    font-weight: 500; 
+}
+
+/* ==========================================
+   Financial Challenges
+   ========================================== */
+.ls-challenges-section { 
+    padding: 90px 20px; 
+    background-color: var(--color-primary); 
+    color: var(--color-white); 
+    text-align: center; 
+    overflow: hidden; 
+}
+.ls-challenges-header { 
+    max-width: 800px; 
+    margin: 0 auto 40px; 
+}
+.ls-challenges-header h2 { 
+    font-family: var(--font-heading); 
+    font-size: 32px; 
+    margin-bottom: 12px; 
+    line-height: 1.2; 
+}
+.ls-challenges-header p { 
+    font-size: 15px; 
+    color: rgba(255,255,255,0.8); 
+    line-height: 1.6; 
+}
+.ls-questions-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; 
+    max-width: 1100px; 
+    margin: 0 auto; 
+}
+.ls-question-card { 
+    background: rgba(255, 255, 255, 0.03); 
+    border: 1px solid rgba(255, 255, 255, 0.08); 
+    padding: 30px 25px; 
+    border-radius: 12px; 
+    text-align: left; 
+    transition: transform var(--duration-card) var(--ease-premium), box-shadow var(--duration-card) var(--ease-premium), border-color var(--duration-card) var(--ease-premium), background-color var(--duration-card) var(--ease-premium); 
+    will-change: transform, box-shadow; 
+}
+.ls-question-card:hover { 
+    transform: translateY(-4px); 
+    border-color: rgba(251, 188, 5, 0.4); 
+    background: rgba(255, 255, 255, 0.06); 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+}
+.ls-question-icon { 
+    color: var(--color-accent); 
+    margin-bottom: 15px; 
+    display: inline-block; 
+}
+.ls-question-card p { 
+    font-family: var(--font-heading); 
+    font-size: 18px; 
+    line-height: 1.5; 
+    margin: 0; 
+    color: #fdfdfd; 
+}
+
+/* ==========================================
+   Financial Priorities (Timeline)
+   ========================================== */
+.ls-priorities-section { 
+    padding: 120px 20px; 
+    background: var(--color-white); 
+}
+.ls-priorities-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 80px; 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    align-items: center; 
+}
+.ls-priorities-text h2 { 
+    font-family: var(--font-heading); 
+    font-size: 42px; 
+    color: var(--color-primary); 
+    margin-bottom: 25px; 
+    line-height: 1.2; 
+}
+.ls-priorities-text p { 
+    color: #555; 
+    font-size: 17px; 
+    line-height: 1.8; 
+    margin-bottom: 20px; 
+}
+.ls-timeline-container { 
+    position: relative; 
+    border-left: 1px solid #eaeaea; 
+    padding-left: 45px; 
+    margin-left: 15px; 
+}
+.ls-timeline-item { 
+    position: relative; 
+    margin-bottom: 45px; 
+}
+.ls-timeline-item:last-child { 
+    margin-bottom: 0; 
+}
+.ls-timeline-icon { 
+    position: absolute; 
+    left: -63px; 
+    top: -2px; 
+    width: 36px; 
+    height: 36px; 
+    background: var(--color-white); 
+    border: 1px solid #eaeaea; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: var(--color-accent); 
+    z-index: 2; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02); 
+}
+.ls-timeline-item h4 { 
+    font-family: var(--font-heading); 
+    font-size: 22px; 
+    color: var(--color-primary); 
+    margin: 0 0 8px 0; 
+}
+
+/* ==========================================
+   Highlight Statement
+   ========================================== */
+.ls-highlight-statement { 
+    padding: 120px 20px; 
+    background: #fafafa; 
+    text-align: center; 
+    border-top: 1px solid #eaeaea; 
+    border-bottom: 1px solid #eaeaea; 
+}
+.ls-highlight-statement h2 { 
+    font-family: var(--font-heading); 
+    font-size: 38px; 
+    color: var(--color-primary); 
+    max-width: 900px; 
+    margin: 0 auto; 
+    line-height: 1.4; 
+    font-weight: 500; 
+}
+
+/* ==========================================
+   Responsive Modifiers
+   ========================================== */
+@media (max-width: 992px) {
+    .ls-questions-grid { grid-template-columns: repeat(2, 1fr); }
+    .ls-priorities-grid { grid-template-columns: 1fr; gap: 60px; }
+}
+
+@media (max-width: 768px) {
+    .ls-hero { padding-top: 60px; } /* Ensures mobile stays snug */
+    .ls-hero h1 { font-size: 38px; }
+    .ls-identity-anchor h2 { font-size: 26px; }
+    .ls-challenges-header h2 { font-size: 28px; }
+    .ls-questions-grid { grid-template-columns: 1fr; }
+    .ls-priorities-text h2 { font-size: 34px; }
+    .ls-highlight-statement h2 { font-size: 28px; }
+}
