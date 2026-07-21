@@ -1140,7 +1140,7 @@ html, body { overscroll-behavior-y: none; }
     /* MODIFIED: Floating elements resized/repositioned to prevent overlap */
     .card-top-right { top: 2%; right: 2%; width: 140px; padding: 10px; }
     .card-bottom-left { bottom: 2%; left: 2%; width: 140px; padding: 10px; }
-    .trust-badge-center { transform: translate(-50%, -50%) scale(0.75); }
+    .trust-badge-center { transform: translate(-50%, -50%) scale(0.70); }
     .review-snippet-text { font-size: 11px; }
     .cfp-title { font-size: 13px; }
 
