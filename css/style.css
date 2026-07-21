@@ -91,7 +91,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 .nav-links a.active::after { transform: scaleX(1); }
 
 .mobile-menu-toggle { display: none; }
-.hamburger-line { display: block; background-color: var(--color-primary); transition: all 0.3s ease; border-radius: 2px; }
+.hamburger-line { display: block; background-color: var(--color-primary); transition: all 0.3s ease; border-radius: 2px; pointer-events: none; }
 
 /* ==========================================
    UTILITY CLASSES
@@ -565,19 +565,12 @@ html, body { overscroll-behavior-y: none; }
    ========================================== */
 
 /* --- 1. THE NAVIGATION & HAMBURGER MENU --- */
-.mobile-menu-toggle { 
-    display: none; background: transparent; border: none; cursor: pointer; 
-    min-width: 48px; min-height: 48px; position: relative; z-index: 1000; padding: 8px; margin-right: -8px;
-}
-.hamburger-line { 
-    display: block; width: 26px; height: 2px; background-color: var(--color-primary); 
-    margin: 6px auto; transition: all 0.3s ease; border-radius: 2px;
-}
 
 @media (max-width: 1024px) {
     .navbar { padding: 8px 16px; width: 92%; }
     .navbar-container .btn-accent { display: none; } 
-    .mobile-menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .mobile-menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 48px; height: 48px; padding: 0; margin-right: -8px; background: transparent; border: none; cursor: pointer; position: relative; z-index: 9999; flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
+    .hamburger-line { width: 24px; height: 2px; margin: 3px 0; }
     
     .nav-links {
         position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100vh;
@@ -588,9 +581,9 @@ html, body { overscroll-behavior-y: none; }
     .nav-links.active { right: 0; }
     .nav-links a { font-size: 20px; font-weight: 600; }
     
-    .mobile-menu-toggle.active .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-menu-toggle.active .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .mobile-menu-toggle.active .hamburger-line:nth-child(2) { opacity: 0; }
-    .mobile-menu-toggle.active .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu-toggle.active .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
     body.no-scroll { overflow: hidden; }
 }
 
@@ -1037,7 +1030,7 @@ html, body { overscroll-behavior-y: none; }
     .hamburger-line { 
         width: 24px; 
         height: 2px; 
-        margin: 5px auto; 
+        margin: 4px auto; 
     }
     .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background: #ffffff; border-radius: 20px; padding: 25px 0; box-shadow: 0 20px 40px rgba(11, 42, 74, 0.15); flex-direction: column; gap: 20px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s ease; }
     .nav-links.active { opacity: 1; visibility: visible; transform: translateY(15px); }
