@@ -347,7 +347,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 
 .stars { display: flex; gap: 4px; margin-bottom: 12px; }
 .stars svg { width: 14px; height: 14px; fill: var(--color-accent); stroke: var(--color-accent); }
-.review-snippet-text { font-size: 13px; line-height: 1.4; color: var(--color-primary); margin-bottom: 8px; }
+.review-snippet-text { font-size: 13px; line-height: 1.4; color: var(--color-primary); margin-bottom: 15px; }
 .review-snippet-verified { font-size: 11px; color: #888; font-weight: 600; }
 
 .trust-badge-center { position: absolute; top: 70%; left: 50%; transform: translate(-50%, -50%); background: var(--color-primary); color: #fff; padding: 20px 30px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 20px 40px rgba(15, 43, 76, 0.15); z-index: 3; }
@@ -1140,7 +1140,7 @@ html, body { overscroll-behavior-y: none; }
     /* MODIFIED: Floating elements resized/repositioned to prevent overlap */
     .card-top-right { top: 2%; right: 2%; width: 140px; padding: 10px; }
     .card-bottom-left { bottom: 2%; left: 2%; width: 140px; padding: 10px; }
-    .trust-badge-center { transform: translate(-50%, -50%) scale(0.70); }
+    .trust-badge-center { transform: translate(-50%, -50%) scale(0.75); }
     .review-snippet-text { font-size: 11px; }
     .cfp-title { font-size: 13px; }
 
