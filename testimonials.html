@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Stories | Millionsworth Financial Services</title>
+    
+    <!-- Fonts & CSS from your design system -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .hero { padding: 80px 20px; text-align: center; }
+        .carousel-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; overflow: hidden; }
+        #reviewTrack { display: flex; transition: transform 0.5s ease; gap: 20px; }
+        .review-card { 
+            flex: 0 0 calc(33.33% - 14px); 
+            padding: 30px; background: #fff; border: 1px solid #eee; border-radius: 12px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s;
+            display: flex; flex-direction: column;
+        }
+        .review-card:hover { transform: translateY(-5px); border-color: var(--color-accent); }
+    </style>
+</head>
+<body>
+
+    <!-- Standard Header (Matches Index) -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="brand-logo"><img src="assets/logo/logo.png" alt="Millionsworth" class="brand-logo-img"></a>
+            <nav class="nav-links">
+    <a href="index.html#life-stages">Life Stages</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="our-philosophy.html">About</a> 
+    <a href="client-stories.html">Client Stories</a>
+    <a href="contact.html">Contact</a>
+</nav>
+            <a href="book-review.html" class="btn btn-accent">Book Your Review</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero">
+            <p class="overline-text" style="color: var(--color-accent);">CLIENT STORIES</p>
+            <h1>Trusted by Families. Verified on Google.</h1>
+        </section>
+
+        <div class="carousel-container" id="reviewCarousel">
+            <div id="reviewTrack"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; margin-bottom: 50px;">
+            <a href="https://www.google.com/maps/place/Millionsworth+Financial+Services/..." class="btn btn-outline">Read All Google Reviews →</a>
+        </div>
+
+    <script>
+        const reviewData = [
+            { id: 1, name: "Anil Kumar Shrivastava", text: `I am consulting Mr. Vinod right since the start of my investment journey in 2018. In last 5-6 years our relationship has grown multifold and its much more than only “Investment Advisory Role”.` },
+            { id: 2, name: "Nikita Saini", text: `I highly recommend Millionsworth. I am hugely satisfied with the services offered by Vinod. His advices have been very helpful. The best part is he takes complete care without us having to track portfolio.` },
+            { id: 3, name: "Sameer Malgundkar", text: `I have known Vinod for over 12 years now and since we met he has been very helpful, committed and honest in his approach. Vinod has helped me in Financial Planning and continuously advising on my portfolio.` },
+            { id: 4, name: "Ajit Gupta", text: `In brief, I am pleased to say that my experience with M/s Millionsworth Financial Services n particular with Mr Vinod, is very satisfactory n pleasant. Best wishes.` },
+            { id: 5, name: "KY Philip", text: `My experience with Millionsworth Financial Services was quite positive. Thanks to the knowledge and expertise of their financial consultant, Mr. Vinod Prajapathi, my investments in mutual funds have grown over time.` },
+            { id: 6, name: "Milton Martis", text: `I’ve been using the services of Millionsworth for a few months now. Vinod is knowledgeable and provides a holistic approach to investments.` },
+            { id: 7, name: "Shibani Nair", text: `Mr. Vinod Prajapati has been my Financial Advisor For the Past 7 Years. He has in-depth knowledge about Investments, is extremely professional & a very humble person to deal with.` },
+            { id: 8, name: "Shubham", text: `I can't thank Vinod Prajapati enough for his outstanding financial services at Millionsworth Financial Services. Vinod is not just a financial advisor; he's a dear friend who genuinely cares about his clients.` },
+            { id: 9, name: "Jude Zaccheus", text: `Vinod Prajapati of Millionsworth Financial Services is a very intelligent, savvy and professional financial advisor with extremely good knowledge and judgment of the financial markets.` },
+            { id: 10, name: "Jayshree Shah", text: `My all Mutual fund investment/ redemption for 3 members of family is managed by Mr. Vinod Prajapati. He takes effort to understand client’s profile, investment appetite etc.` }
+        ];
+
+        const track = document.getElementById('reviewTrack');
+        const container = document.getElementById('reviewCarousel');
+        
+        // Load Reviews
+        reviewData.forEach(r => {
+            const div = document.createElement('div');
+            div.className = 'review-card';
+            div.innerHTML = `<h4 style="margin-top:0;">${r.name}</h4><p style="font-size: 14px; color: #555;">"${r.text}"</p>`;
+            track.appendChild(div);
+        });
+
+        // Auto-Rotate
+        let index = 0;
+        let autoPlay = setInterval(rotate, 3000);
+
+        function rotate() {
+            index = (index + 1) % (reviewData.length - 2);
+            track.style.transform = `translateX(-${index * 34.3}%)`;
+        }
+
+        container.onmouseenter = () => clearInterval(autoPlay);
+        container.onmouseleave = () => autoPlay = setInterval(rotate, 3000);
+    </script>
+    </main>
+     <!-- ==========================================
+         PRE-FOOTER & GLOBAL FOOTER STYLES
+         ========================================== -->
+    <style>
+        /* 1. Pre-Footer (Emotional Anchor) */
+        .pre-footer-cta { padding: 40px 20px 100px; background-color: #fcfaf5; text-align: center; border-top: 1px solid #eaeaea; }
+        .pre-footer-cta h2 { font-family: 'Playfair Display', serif; font-size: 46px; color: var(--color-primary); margin-bottom: 20px; line-height: 1.2; }
+        .pre-footer-cta p { font-size: 19px; color: #555; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        .pre-footer-cta .btn-accent-solid { padding: 18px 45px; font-size: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s ease; }
+        .pre-footer-cta .btn-accent-solid:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(251, 188, 5, 0.25); }
+
+        /* 2. Global Dark Footer */
+        .site-footer-dark { 
+            background: linear-gradient(180deg, #101a2e 0%, var(--color-primary) 100px); 
+            border-top: 1px solid rgba(255, 255, 255, 0.05); 
+            color: rgba(255, 255, 255, 0.75); 
+            padding: 95px 20px 65px; 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+        }
+        .site-footer-dark a { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: all 0.2s ease; }
+        
+        /* 5-Column Grid Rebalanced */
+        .footer-dark-grid { display: grid; grid-template-columns: 320px 1.4fr 0.7fr 1.3fr 0.9fr; gap: 25px; max-width: 1250px; margin: 0 auto 50px; align-items: start; }
+        .footer-dark-col h4 { font-family: 'Playfair Display', serif; font-size: 17px; color: #fff; margin-bottom: 25px; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; margin-top: 0; }
+        
+        /* Brand Lockup & Philosophy - FIXED ALIGNMENT */
+        /* margin-top reset to 0 so "Millionsworth" aligns with other column headers */
+        .footer-brand-lockup { position: relative; margin-bottom: 35px; display: block; margin-top: 0; }
+        /* top position adjusted to -66px to reduce the gap between icon and text by 60% */
+        .brand-icon-gold { position: absolute; top: -60px; left: 0; width: 64px; height: 64px; border-radius: 6px; object-fit: contain; }
+        .bt-main { font-family: 'Playfair Display', serif; font-size: 35px; color: #fff; line-height: 0.8; font-weight: 600; display: block; }
+        .bt-sub { font-family: 'Inter', sans-serif; font-size: 21px; color: #b3b3b3; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; display: block; margin-top: 2px; }
+        .bt-arn { 
+            font-family: 'Inter', sans-serif; 
+            font-size: 9px; 
+            color: rgba(255, 255, 255, 0.5); 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            display: block; 
+            margin-top: 4px; 
+        }
+        
+        .footer-brand-text { font-size: 14px; line-height: 1.8; color: rgba(255, 255, 255, 0.8); max-width: 95%; margin-bottom: 35px; }
+        .footer-editorial-quote { border-left: 2px solid var(--color-accent); padding: 2px 0 2px 20px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: #fff; line-height: 1.6; opacity: 0.95; max-width: 95%; margin-bottom: 35px; }
+        .footer-closing-statement { font-family: 'Inter', sans-serif; font-size: 13px; color: rgba(255,255,255,0.45); font-weight: 600; letter-spacing: 0.3px; max-width: 95%; }
+
+        /* Navigation Links (With Dividers) */
+        .footer-nav-list { list-style: none; padding: 0; margin: 0; }
+        .footer-nav-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 0; }
+        .footer-nav-list li:first-child { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .footer-nav-list a { 
+            position: relative; 
+            font-size: 14px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 16px 0;
+            width: 100%;
+            transition: all 0.2s ease; 
+            white-space: nowrap; 
+        }
+        .footer-nav-list a::after { color: var(--color-accent); font-family: 'Inter', sans-serif; font-size: 16px; transition: transform 0.2s ease; }
+        .footer-nav-list a:hover { color: var(--color-accent); }
+        .footer-nav-list a:hover::after { transform: translateX(4px); }
+
+        /* Contact Details (With Dividers) */
+        .footer-contact-list { list-style: none; padding: 0; margin: 0; }
+        .footer-contact-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 16px 0; margin-bottom: 0; }
+        .footer-contact-list li:first-child { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .fc-heading { display: flex; align-items: center; gap: 8px; color: #fff; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 6px; }
+        .fc-icon { color: var(--color-accent); width: 17px; height: 17px; flex-shrink: 0; display: block; transform: translateY(-1px); }
+        .fc-text { display: block; color: rgba(255,255,255,0.7); font-size: 13.5px; line-height: 1.6; padding-left: 25px; }
+
+        /* Social Icons */
+        .footer-social-subtext { font-size: 13.5px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 24px; max-width: 145px; }
+        .footer-social-grid { display: grid; grid-template-columns: repeat(2, 50px); gap: 10px; }
+        .footer-social-btn { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); transition: all 0.2s ease; }
+        .footer-social-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; transition: all 0.2s ease; }
+        .footer-social-btn:hover { background-color: transparent; border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-3px); }
+        .footer-social-btn:hover svg { stroke: var(--color-accent); fill: var(--color-accent); }
+
+        /* Legal & Copyright */
+        .footer-dark-bottom { text-align: center; width: 100%; max-width: 1300px; margin: 40px auto 0; border-top: 1px solid rgba(251, 188, 5, 0.3); padding-top: 30px; }
+        .footer-bottom-row-1 { font-size: 13.5px; color: rgba(255, 255, 255, 0.8); font-weight: 500; margin-bottom: 12px; }
+        .footer-bottom-row-2 { font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-bottom: 25px; }
+        .footer-bottom-row-2 a { color: rgba(255, 255, 255, 0.6); transition: color 0.2s ease; }
+        .footer-bottom-row-2 a:hover { color: var(--color-accent); }
+        .footer-bottom-row-2 .dot { margin: 0 12px; color: rgba(255, 255, 255, 0.2); }
+        .footer-regulatory { font-size: 12px; color: rgba(255, 255, 255, 0.4); line-height: 1.8; max-width: 750px; margin: 0 auto; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1250px) { .footer-dark-grid { grid-template-columns: 2.2fr 1.2fr 1fr 1fr; gap: 30px; } .col-social { grid-column: span 4; margin-top: 10px; } .footer-social-subtext { max-width: 100%; } .footer-social-grid { display: flex; } }
+        @media (max-width: 992px) { .footer-dark-grid { grid-template-columns: 1fr 1fr; gap: 50px; } .col-social { grid-column: span 2; } .brand-icon-gold { position: static; margin: 0 auto 20px; } .footer-brand-lockup { align-items: center; text-align: center; margin-top: 0; } .footer-brand-text, .footer-editorial-quote, .footer-closing-statement { text-align: center; margin-left: auto; margin-right: auto; } .footer-editorial-quote { border-left: none; border-top: 2px solid var(--color-accent); padding-left: 0; padding-top: 20px; } .footer-dark-col { text-align: center; } .fc-heading { justify-content: center; } .fc-text { padding-left: 0; } .footer-nav-list a { white-space: normal; } .footer-social-grid { justify-content: center; } }
+        @media (max-width: 768px) { .footer-dark-grid { grid-template-columns: 1fr; gap: 50px; } .col-social { grid-column: span 1; } }
+    </style>
+
+    <footer class="site-footer-dark">
+        <div class="footer-dark-grid">
+            
+            <div class="footer-dark-col">
+                <div class="footer-brand-lockup">
+                    <img src="assets/images/logo-icon.jpg" class="brand-icon-gold" alt="Millionsworth Icon">
+                    <div class="brand-text-white">
+                        <span class="bt-main">Millionsworth</span>
+                        <span class="bt-sub">Financial Services</span>
+                        <span class="bt-arn">AMFI Registered Mutual Fund Distributor | ARN - 171940</span>
+                    </div>
+                </div>
+                <p class="footer-brand-text">Helping individuals and families make thoughtful financial decisions through meaningful financial conversations.</p>
+                <div class="footer-editorial-quote">
+                    "We begin by understanding your life before discussing financial products."
+                </div>
+                <div class="footer-closing-statement">
+                    Meaningful financial conversations for every stage of life.
+                </div>
+            </div>
+
+            <div class="footer-dark-col">
+                <h4>Life Stages</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="young-professional.html">Young Professional</a></li>
+                    <li><a href="shared-responsibilities.html">Shared Responsibilities</a></li>
+                    <li><a href="growing-family.html">Growing Family</a></li>
+                    <li><a href="building-lasting-wealth.html">Building Lasting Wealth</a></li>
+                    <li><a href="preparing-for-financial-independence.html">Preparing for Financial Independence</a></li>
+                    <li><a href="living-financial-independence.html">Living Financial Independence</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-dark-col">
+                <h4>Explore</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="our-philosophy.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="book-review.html">Book Review</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-dark-col">
+                <h4>Visit Us</h4>
+                <ul class="footer-contact-list">
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            Office
+                        </strong>
+                        <span class="fc-text">404-C, Rilletta CHS,<br> CASA Rio Gold, Palava City,<br>Nilje, Dombivli East, Thane,<br>Maharashtra 421204</span>
+                    </li>
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            Call
+                        </strong>
+                        <span class="fc-text"><a href="tel:+919833026555">+91 98330 26555</a></span>
+                    </li>
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            Email
+                        </strong>
+                        <span class="fc-text"><a href="mailto:support@millionsworth.com">support@millionsworth.com</a></span>
+                    </li>
+                    <li>
+                        <strong class="fc-heading">
+                            <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            Office Hours
+                        </strong>
+                        <span class="fc-text">Mon – Sat: 9:30 AM – 6:30 PM<br>Sunday: Closed</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-dark-col col-social">
+                <h4>Follow Millionsworth</h4>
+                <p class="footer-social-subtext">Insights, market perspectives and financial education.</p>
+                <div class="footer-social-grid">
+                    <a href="https://www.linkedin.com/company/millionsworth-financial-services/" target="_blank" class="footer-social-btn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@Millionsworth" target="_blank" class="footer-social-btn" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                    </a>
+                    <a href="https://www.instagram.com/millionsworth_fs/" target="_blank" class="footer-social-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://www.facebook.com/millionsworthfinancialservices/" target="_blank" class="footer-social-btn" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="https://share.google/RLvDdmv9vUp8gY1SJ" target="_blank" class="footer-social-btn" aria-label="Google Business">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-dark-bottom">
+            <div class="footer-bottom-row-1">
+                &copy; 2026 Millionsworth Financial Services
+            </div>
+            <div class="footer-bottom-row-2">
+                <a href="privacy.html">Privacy Policy</a> <span class="dot">&bull;</span> <a href="terms.html">Terms & Conditions</a> <span class="dot">&bull;</span> <a href="disclaimer.html">Disclaimer</a>
+            </div>
+            <div class="footer-regulatory">
+                Millionsworth Financial Services is an AMFI Registered Mutual Fund Distributor. Mutual fund investments are subject to market risks. Please read all scheme related documents carefully before investing.<br>
+                ARN: 171940
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
