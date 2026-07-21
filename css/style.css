@@ -342,7 +342,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 .abstract-circle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 75%; height: 75%; background: linear-gradient(135deg, rgba(15, 43, 76, 0.05) 0%, rgba(15, 43, 76, 0.02) 100%); border: 1px solid rgba(15, 43, 76, 0.05); border-radius: 50%; z-index: 1; }
 
 .float-card { position: absolute; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 15px 35px rgba(15, 43, 76, 0.05); border-radius: 12px; padding: 20px; z-index: 2; }
-.card-top-right { top: 5%; right: 5%; width: 180px; }
+.card-top-right { top: 0%; right: 5%; width: 180px; }
 .card-bottom-left { bottom: 20%; left: 5%; width: 200px; display: flex; gap: 15px; flex-direction: column; align-items: flex-start; }
 
 .stars { display: flex; gap: 4px; margin-bottom: 12px; }
@@ -1138,7 +1138,7 @@ html, body { overscroll-behavior-y: none; }
     .journey-grid { grid-template-columns: 1fr; }
 
     /* MODIFIED: Floating elements resized/repositioned to prevent overlap */
-    .card-top-right { top: 2%; right: 2%; width: 140px; padding: 10px; }
+    .card-top-right { top: 10%; right: 2%; width: 140px; padding: 10px; }
     .card-bottom-left { bottom: 2%; left: 2%; width: 140px; padding: 10px; }
     .trust-badge-center { transform: translate(-50%, -50%) scale(0.75); }
     .review-snippet-text { font-size: 11px; }
