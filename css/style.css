@@ -342,12 +342,12 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 .abstract-circle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 75%; height: 75%; background: linear-gradient(135deg, rgba(15, 43, 76, 0.05) 0%, rgba(15, 43, 76, 0.02) 100%); border: 1px solid rgba(15, 43, 76, 0.05); border-radius: 50%; z-index: 1; }
 
 .float-card { position: absolute; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 15px 35px rgba(15, 43, 76, 0.05); border-radius: 12px; padding: 20px; z-index: 2; }
-.card-top-right { top: 15%; right: 5%; width: 220px; }
+.card-top-right { top: 15%; right: 5%; width: 180px; }
 .card-bottom-left { bottom: 20%; left: 5%; width: 200px; display: flex; gap: 15px; flex-direction: column; align-items: flex-start; }
 
 .stars { display: flex; gap: 4px; margin-bottom: 12px; }
 .stars svg { width: 14px; height: 14px; fill: var(--color-accent); stroke: var(--color-accent); }
-.review-snippet-text { font-size: 13px; line-height: 1.4; color: var(--color-primary); margin-bottom: 15px; }
+.review-snippet-text { font-size: 13px; line-height: 1.4; color: var(--color-primary); margin-bottom: 10px; }
 .review-snippet-verified { font-size: 11px; color: #888; font-weight: 600; }
 
 .trust-badge-center { position: absolute; top: 70%; left: 50%; transform: translate(-50%, -50%); background: var(--color-primary); color: #fff; padding: 20px 30px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 20px 40px rgba(15, 43, 76, 0.15); z-index: 3; }
