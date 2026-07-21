@@ -1139,9 +1139,9 @@ html, body { overscroll-behavior-y: none; }
 
     /* MODIFIED: Floating elements resized/repositioned to prevent overlap */
     .stories-hero-visual { aspect-ratio: 1 / 1; max-width: 360px; margin: 0 auto; }
-    .card-top-right { top: 0%; right: 0%; width: 145px; padding: 12px; }
+    .card-top-right { top: 5%; right: 0%; width: 145px; padding: 12px; }
     .card-bottom-left { bottom: 15%; left: 0%; width: 135px; padding: 12px; }
-    .trust-badge-center { top: 85%; transform: translate(-50%, -50%) scale(0.85); }
+    .trust-badge-center { top: 75%; transform: translate(-50%, -50%) scale(0.85); }
     .review-snippet-text { font-size: 11px; }
     .cfp-title { font-size: 13px; }
 
