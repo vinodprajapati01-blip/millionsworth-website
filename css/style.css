@@ -569,7 +569,7 @@ html, body { overscroll-behavior-y: none; }
 @media (max-width: 1024px) {
     .navbar { padding: 8px 16px; width: 92%; }
     .navbar-container .btn-accent { display: none; } 
-    .mobile-menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 48px; height: 48px; padding: 0; margin-right: -8px; background: transparent; border: none; cursor: pointer; position: relative; z-index: 9999; flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
+    .mobile-menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 48px; height: 48px; padding: 0; margin: 0; background: transparent; border: none; cursor: pointer; position: relative; z-index: 9999; flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
     .hamburger-line { width: 24px; height: 2px; margin: 3px 0; }
     
     .nav-links {
