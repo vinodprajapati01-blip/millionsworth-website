@@ -90,8 +90,8 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 .nav-links a::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 100%; height: 2px; background-color: var(--color-accent); transform: scaleX(0); transition: transform 0.3s ease; transform-origin: bottom left; }
 .nav-links a.active::after { transform: scaleX(1); }
 
-.mobile-menu-toggle { display: none; }
-.hamburger-line { display: block; background-color: var(--color-primary); transition: all 0.3s ease; border-radius: 2px; }
+.mobile-menu-toggle { display: none; background: transparent; border: none; cursor: pointer; min-width: 48px; min-height: 48px; padding: 8px; margin-right: -8px; position: relative; z-index: 1000; }
+.hamburger-line { display: block; width: 26px; height: 2px; background-color: var(--color-primary); margin: 6px auto; transition: all 0.3s ease; border-radius: 2px; }
 
 /* ==========================================
    UTILITY CLASSES
@@ -565,45 +565,32 @@ html, body { overscroll-behavior-y: none; }
    ========================================== */
 
 /* --- 1. THE NAVIGATION & HAMBURGER MENU --- */
-.mobile-menu-toggle { display: none; }
-.hamburger-line { display: block; background-color: var(--color-primary); transition: all 0.3s ease; border-radius: 2px; }
+.mobile-menu-toggle { 
+    display: none; background: transparent; border: none; cursor: pointer; 
+    min-width: 48px; min-height: 48px; position: relative; z-index: 1000; padding: 8px; margin-right: -8px;
+}
+.hamburger-line { 
+    display: block; width: 26px; height: 2px; background-color: var(--color-primary); 
+    margin: 6px auto; transition: all 0.3s ease; border-radius: 2px;
+}
 
 @media (max-width: 1024px) {
-    /* Navbar */
-    .navbar { padding: 12px 20px; width: 92%; border-radius: 100px; }
-    .navbar-container .btn-accent { display: none !important; } 
+    .navbar { padding: 8px 16px; width: 92%; }
+    .navbar-container .btn-accent { display: none; } 
+    .mobile-menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; }
     
-    /* Mobile Menu Toggle - Usability Fixes */
-    .mobile-menu-toggle { 
-        display: flex; 
-        flex-direction: column; 
-        justify-content: center; 
-        align-items: center; 
-        width: 48px;          /* Increased tap target to >44px */
-        height: 48px;         /* Increased tap target to >44px */
-        background: transparent; 
-        border: none; 
-        cursor: pointer; 
-        position: relative; 
-        z-index: 9999;        /* Maximum z-index to prevent overlap issues */
-        margin-right: -8px;   /* Positions it perfectly ~16px-20px from the screen edge */
-        -webkit-tap-highlight-color: transparent; /* Removes mobile tap flash */
+    .nav-links {
+        position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100vh;
+        background: #ffffff; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        flex-direction: column; justify-content: center; align-items: center; gap: 35px;
+        transition: right 0.4s var(--ease-premium); z-index: 999;
     }
-    .hamburger-line { 
-        width: 24px;          /* Reduced visual icon width to ~24px */
-        height: 2px; 
-        margin: 5px auto;     /* Spacing to keep the icon compact inside the large tap area */
-    }
+    .nav-links.active { right: 0; }
+    .nav-links a { font-size: 20px; font-weight: 600; }
     
-    .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background: #ffffff; border-radius: 20px; padding: 25px 0; box-shadow: 0 20px 40px rgba(11, 42, 74, 0.15); flex-direction: column; gap: 20px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s ease; }
-    .nav-links.active { opacity: 1; visibility: visible; transform: translateY(15px); }
-    .nav-links a { font-size: 18px; width: 100%; text-align: center; }
-    
-    /* Animation offsets adjusted to perfectly cross at the new 5px margin */
-    .mobile-menu-toggle.active .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-menu-toggle.active .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .mobile-menu-toggle.active .hamburger-line:nth-child(2) { opacity: 0; }
-    .mobile-menu-toggle.active .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    
+    .mobile-menu-toggle.active .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
     body.no-scroll { overflow: hidden; }
 }
 
@@ -661,7 +648,7 @@ html, body { overscroll-behavior-y: none; }
     .profile-grid { grid-template-columns: 1fr; gap: 40px; }
     .story-hero-grid { grid-template-columns: 1fr; gap: 30px; }
     .story-hero-content { order: 2; }
-    /* Structurally creates a defined box above the title */
+    /* MODIFIED: Safely creates a designated space above the text for the sun icon */
     .story-hero-visual { order: 1; max-width: 120px; margin: 0 auto 10px auto; aspect-ratio: 1/1; }
 }
 
@@ -672,61 +659,9 @@ html, body { overscroll-behavior-y: none; }
     .ct-year { position: static; text-align: left; font-size: 14px; margin-bottom: 8px; width: auto; }
     .ct-node { left: 15px; top: 0; transform: translateX(-50%); }
     .ct-content { padding-left: 0; }
-    /* Perfectly sizes the SVG within its new structural block */
+    
+    /* MODIFIED: Scales the sun icon perfectly inside its new mobile flexbox container */
     .story-icon-large svg { width: 70px; height: 70px; }
-}
-/* ==========================================
-   STORY NAVIGATION (PAGINATION)
-   ========================================== */
-.story-pagination { 
-    padding: 40px 20px 80px; 
-    background-color: var(--color-bg); 
-}
-.pagination-grid { 
-    display: flex; 
-    align-items: center; 
-    justify-content: space-between; 
-    max-width: 800px; 
-    margin: 0 auto; 
-    border-top: 1px solid #eaeaea; 
-    padding-top: 40px; 
-}
-.page-link { 
-    display: flex; 
-    align-items: center; 
-    gap: 8px; 
-    font-weight: 600; 
-    font-size: 14px; 
-    color: var(--color-text-light); 
-    text-transform: uppercase; 
-    letter-spacing: 1px; 
-    transition: color var(--duration-micro) var(--ease-premium); 
-    text-decoration: none; 
-}
-.page-link:hover { color: var(--color-primary); }
-.page-link .arrow { transition: transform var(--duration-micro) var(--ease-premium); font-size: 16px; }
-.prev-link:hover .arrow { transform: translateX(-4px); }
-.next-link:hover .arrow { transform: translateX(4px); }
-.back-link { color: var(--color-primary); }
-.back-link:hover { color: var(--color-accent); }
-.back-link svg { flex-shrink: 0; }
-
-/* Mobile Pagination Fix (Prevents Overlap & Misclicks) */
-@media (max-width: 768px) {
-    .pagination-grid { 
-        flex-wrap: wrap; 
-        justify-content: space-between; 
-        gap: 30px; 
-    }
-    .back-link { 
-        width: 100%; 
-        justify-content: center; 
-        order: -1; 
-        padding-bottom: 20px; 
-        border-bottom: 1px solid #eaeaea; 
-    }
-    .prev-link, .next-link { flex: 1; }
-    .next-link { justify-content: flex-end; }
 }
 /* ==========================================
    TESTIMONIALS SECTION
@@ -1083,45 +1018,17 @@ html, body { overscroll-behavior-y: none; }
     /* Navbar */
     .navbar { padding: 12px 20px; width: 92%; border-radius: 100px; }
     .navbar-container .btn-accent { display: none !important; } 
-    
-    /* Mobile Menu Toggle - Usability Fixes */
-    .mobile-menu-toggle { 
-        display: flex; 
-        flex-direction: column; 
-        justify-content: center; 
-        align-items: center; 
-        width: 48px;          /* Increased tap target to >44px */
-        height: 48px;         /* Increased tap target to >44px */
-        background: transparent; 
-        border: none; 
-        cursor: pointer; 
-        position: relative; 
-        z-index: 9999;        /* Maximum z-index to prevent overlap issues */
-        margin-right: -8px;   /* Positions it perfectly ~16px-20px from the screen edge */
-        -webkit-tap-highlight-color: transparent; /* Removes mobile tap flash */
-    }
-    .hamburger-line { 
-        width: 24px;          /* Reduced visual icon width to ~24px */
-        height: 2px; 
-        margin: 5px auto;     /* Spacing to keep the icon compact inside the large tap area */
-    }
-    
+    .mobile-menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; }
     .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background: #ffffff; border-radius: 20px; padding: 25px 0; box-shadow: 0 20px 40px rgba(11, 42, 74, 0.15); flex-direction: column; gap: 20px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s ease; }
     .nav-links.active { opacity: 1; visibility: visible; transform: translateY(15px); }
     .nav-links a { font-size: 18px; width: 100%; text-align: center; }
-    
-    /* Animation offsets adjusted to perfectly cross at the new 5px margin */
-    .mobile-menu-toggle.active .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-menu-toggle.active .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .mobile-menu-toggle.active .hamburger-line:nth-child(2) { opacity: 0; }
-    .mobile-menu-toggle.active .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu-toggle.active .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
     
-    body.no-scroll { overflow: hidden; }
-}
-
-/* --- 2. FLEXBOX LAYOUTS (Hero & Trust Bar) --- */
-@media (max-width: 1024px) {
-    .hero-container { flex-direction: column; text-align: center; gap: 30px; }
-    .hero-content { max-width: 100%; align-items: center; display: flex; flex-direction: column; }
+    /* Layout Overrides */
+    .hero-container { flex-direction: column !important; margin-top: 20px; gap: 40px; }
+    .hero-content { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 100%; }
     .hero-subtitle { text-align: center; margin-bottom: 20px; }
     .hero-credibility { border-left: none; border-bottom: 3px solid var(--color-accent); padding-left: 0; padding-bottom: 16px; margin: 0 auto 30px auto; text-align: center; max-width: 100%; }
     .hero-actions { justify-content: center; width: 100%; }
@@ -1129,45 +1036,142 @@ html, body { overscroll-behavior-y: none; }
     .hero-image-wrapper { justify-content: center; width: 100%; }
     .image-frame { max-width: 400px; margin: 0 auto; }
     .hero-glow-ring { right: 50%; transform: translateX(50%); top: 10%; width: 400px; height: 400px; }
+    
+    /* Grids */
+    .purpose-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .purpose-content { text-align: center; }
+    .purpose-content h2 { text-align: center; }
+    .editorial-quote { border-left: none; border-top: 3px solid var(--color-accent); padding: 20px 0 0 0; text-align: center; }
+    .process-grid, .expectations-grid, .life-stage-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .trust-bar { flex-wrap: wrap; justify-content: center; gap: 24px; padding: 24px; border-radius: 24px; margin-top: 10px; }
-}
 
-@media (max-width: 768px) {
-    .hero-actions { flex-direction: column; align-items: stretch; gap: 16px; }
-    .hero-actions .btn { width: 100%; justify-content: center; }
-    .hero-mini-features { flex-direction: column; align-items: center; gap: 16px; }
-    .trust-bar { flex-direction: column; align-items: flex-start; border-radius: 16px; }
-    .contact-links-wrapper { gap: 12px; flex-direction: column; }
-}
-
-/* --- 3. CSS GRID LAYOUTS (Life Stages, Journeys, Stats) --- */
-@media (max-width: 1024px) {
-    .life-stage-grid { grid-template-columns: repeat(2, 1fr); }
+    /* Client Stories Overrides */
+    .stories-hero-grid { grid-template-columns: 1fr; gap: 40px; } 
+    .stories-hero-visual { max-width: 600px; margin: 0 auto; aspect-ratio: 16/9; } 
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .journey-grid { grid-template-columns: repeat(2, 1fr); }
+
+    /* How It Works Overrides */
+    .step-detail-grid, .approach-grid { grid-template-columns: 1fr; gap: 50px; }
+    .approach-timeline-col { margin-top: 0; }
+    .questions-grid { grid-template-columns: repeat(2, 1fr); }
+    .deliverables-grid { grid-template-columns: repeat(2, 1fr); }
+    .mobile-icon-first { order: -1; } 
+    .approach-conclusion { margin-top: 60px; font-size: 26px; }
+
+    /* Our Philosophy Overrides */
+    .comparison-wrapper { flex-direction: column; align-items: center; gap: 0; }
+    .comparison-arrow-wrapper { margin: -20px 0; }
+    .comparison-arrow { transform: rotate(90deg); border: 4px solid #fafafa; } 
+    .editorial-grid { grid-template-columns: 1fr; gap: 50px; }
+    .philosophy-grid { grid-template-columns: repeat(2, 1fr); }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .founder-image-wrapper { max-width: 500px; margin: 0 auto; }
+}
+
+@media (max-width: 992px) { 
+    .footer-dark-grid { grid-template-columns: 1fr 1fr; gap: 50px; } 
+    .col-social { grid-column: span 2; } 
+    .brand-icon-gold { position: static; margin: 0 auto 20px; } 
+    .footer-brand-lockup { align-items: center; text-align: center; margin-top: 0; } 
+    .footer-brand-text, .footer-editorial-quote, .footer-closing-statement { text-align: center; margin-left: auto; margin-right: auto; } 
+    .footer-editorial-quote { border-left: none; border-top: 2px solid var(--color-accent); padding-left: 0; padding-top: 20px; } 
+    .footer-dark-col { text-align: center; } 
+    .fc-heading { justify-content: center; } 
+    .fc-text { padding-left: 0; } 
+    
+    /* MODIFIED: Mobile Footer Menu Items Alignment */
+    .footer-nav-list a { white-space: normal; justify-content: center; } 
+    
+    .footer-social-grid { justify-content: center; } 
+    .review-card-home { flex: 0 0 calc(50% - 15px); } 
+
+    /* Contact Page Overrides */
+    .connect-grid { grid-template-columns: repeat(2, 1fr); }
+    .appointment-grid { grid-template-columns: 1fr; }
+    .reassurance-grid { grid-template-columns: repeat(2, 1fr); }
+    .social-grid { grid-template-columns: repeat(2, 1fr); }
+
+    /* Book Review Overrides */
+    .booking-grid { grid-template-columns: 1fr; gap: 40px; }
+    .prep-grid { grid-template-columns: repeat(2, 1fr); }
+    .strip-container { justify-content: center; }
+    .booking-form-wrapper { margin-top: 0; }
 }
 
 @media (max-width: 768px) {
-    .life-stage-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 38px !important; line-height: 1.15; }
+    .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; margin: 0 auto 30px auto; }
+    .hero-actions .btn { width: 100%; justify-content: center; }
+    .trust-bar { flex-direction: column; align-items: center; text-align: center; gap: 20px; border-radius: 20px; }
+    .trust-item { flex-direction: column; gap: 8px; }
+    .process-grid, .expectations-grid, .life-stage-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 30px !important; line-height: 1.2; }
+    .how-it-works { padding: 40px 0; }
+    .footer-dark-grid { grid-template-columns: 1fr; gap: 50px; } 
+    .col-social { grid-column: span 1; }
+    .review-card-home { flex: 0 0 100%; } 
+    #reviewCarouselWrapper { mask-image: none; -webkit-mask-image: none; }
+
+    /* Client Stories Overrides */
+    /* MODIFIED: Safe spacing below fixed navbar on mobile */
+    .stories-hero { padding-top: 110px !important; }
+    .stories-hero-content h1 { font-size: 40px; } 
+    .stories-hero-content .hero-actions { flex-direction: column; align-items: stretch; } 
+    .stories-hero-content .hero-actions .btn { text-align: center; } 
+    .stats-grid { grid-template-columns: 1fr; } 
+    .stat-card { padding: 30px 20px; }
     .journey-grid { grid-template-columns: 1fr; }
-    .process-grid { grid-template-columns: 1fr; }
-    .expectations-grid { grid-template-columns: 1fr; }
-    .stats-grid { grid-template-columns: 1fr; }
-    .toc-grid { grid-template-columns: 1fr; }
+
+    /* MODIFIED: Floating elements resized/repositioned to prevent overlap */
+    .card-top-right { top: 2%; right: 2%; width: 140px; padding: 10px; }
+    .card-bottom-left { bottom: 2%; left: 2%; width: 140px; padding: 10px; }
+    .trust-badge-center { transform: translate(-50%, -50%) scale(0.75); }
+    .review-snippet-text { font-size: 11px; }
+    .cfp-title { font-size: 13px; }
+
+    /* How It Works Overrides */
+    .questions-grid { grid-template-columns: 1fr; }
+    .deliverables-grid { grid-template-columns: 1fr; }
+    .step-heading-wrapper { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .final-cta h2 { font-size: 32px; }
+
+    /* Our Philosophy Overrides */
+    #about-hero h1 { font-size: 36px; }
+    .brand-story-section h2 { font-size: 32px; }
+    .brand-story-section p { font-size: 17px; }
+    .brand-story-section .highlight-text { font-size: 24px; }
+    .comparison-header h2 { font-size: 30px; }
+    .comparison-closing { font-size: 22px; }
+    .comparison-card { padding: 30px 20px; }
+    .philosophy-grid { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .closing-statement-section h2 { font-size: 28px; }
+    .about-final-cta-title { font-size: 32px; }
+
+    /* Contact Page Overrides */
+    #contact-hero h1 { font-size: 38px; }
+    .editorial-text h2 { font-size: 34px; }
+    .connect-grid { grid-template-columns: 1fr; }
+    .reassurance-grid { grid-template-columns: 1fr; }
+    .social-grid { grid-template-columns: 1fr; }
+    .appointment-header h2 { font-size: 34px; }
+    .reassurance-statement { font-size: 22px; }
+
+    /* Book Review Overrides */
+    .booking-hero { padding-top: 100px; }
+    .booking-text h1 { font-size: 38px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .prep-grid { grid-template-columns: 1fr; }
+    .strip-item { width: 100%; justify-content: center; }
+    .trust-reminder h2 { font-size: 26px; }
 }
 
-/* --- 4. TYPOGRAPHY SCALING --- */
-@media (max-width: 768px) {
-    .hero-title { font-size: 40px !important; line-height: 1.15; }
-    .section-title { font-size: 32px !important; line-height: 1.2; }
-    .stories-hero h1 { font-size: 40px !important; line-height: 1.15; }
-    .massive-quote { font-size: 32px !important; line-height: 1.3; }
-    .master-pull-quote { font-size: 26px !important; line-height: 1.4; padding-left: 20px; border-left-width: 4px; }
-    .journal-pull-quote { font-size: 24px !important; }
-    .editorial-artwork { min-height: 200px; padding: 40px 20px; }
-    .artwork-placeholder { font-size: 14px; max-width: 100%; }
-}
+/* ==========================================
+   INDIVIDUAL STORY PAGE TEMPLATE
+   ========================================== */
+.story-hero-visual { position: relative; width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
 
-/* --- 5. EDITORIAL STORY PAGES OVERRIDES --- */
 @media (max-width: 1024px) {
     .profile-grid { grid-template-columns: 1fr; gap: 40px; }
     .story-hero-grid { grid-template-columns: 1fr; gap: 30px; }
