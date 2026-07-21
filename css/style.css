@@ -329,7 +329,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
    CLIENT STORIES: HERO SECTION
    ========================================== */
 .stories-hero { padding: 10px 0 0px; background: linear-gradient(180deg, #fcfaf5 0%, #ffffff 100%); position: relative; overflow: hidden; border-bottom: 1px solid #eaeaea; }
-.stories-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: flex-start; }
+.stories-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
 .stories-hero-content .overline-text { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--color-accent); text-transform: uppercase; margin-bottom: 20px; display: block; }
 .stories-hero-content h1 { font-family: var(--font-heading); font-size: 48px; color: var(--color-primary); line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.5px; }
 .hero-subtext p { font-size: 17px; color: var(--color-text-light); line-height: 1.6; margin-bottom: 18px; }
@@ -404,7 +404,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 .story-hero h1 { font-family: var(--font-heading); font-size: 56px; color: var(--color-primary); line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
 .story-hero-subtitle { font-size: 22px; color: var(--color-text-light); line-height: 1.5; max-width: 90%; }
 /* FIXED STRUCTURAL BLOCK FOR SVG TO PREVENT OVERLAP */
-.story-hero-visual { position: relative; width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.stories-hero-visual { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
 .story-icon-large { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--color-accent); z-index: 2; }
 .story-icon-large svg { width: 120px; height: 120px; stroke-width: 1px; opacity: 0.9; }
 .story-article { background: var(--color-white); padding-bottom: 60px; }
