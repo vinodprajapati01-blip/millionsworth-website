@@ -16,6 +16,7 @@ const MillionsworthApp = {
         this.initRevealAnimations();
         this.initAccordion();
         this.initCounters();
+        this.initBookingForm();
     },
 
     /* ==========================================
@@ -54,10 +55,15 @@ const MillionsworthApp = {
         const navLinks = document.querySelector('.nav-links');
         
         if (menuToggle && navLinks) {
+            if (!navLinks.id) navLinks.id = 'primary-navigation';
+            menuToggle.setAttribute('aria-controls', navLinks.id);
+            menuToggle.setAttribute('aria-expanded', 'false');
+
             menuToggle.addEventListener('click', () => {
-                menuToggle.classList.toggle('active');
-                navLinks.classList.toggle('active');
+                const isOpen = menuToggle.classList.toggle('active');
+                navLinks.classList.toggle('active', isOpen);
                 document.body.classList.toggle('no-scroll');
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
             });
 
             const links = navLinks.querySelectorAll('a');
@@ -66,6 +72,7 @@ const MillionsworthApp = {
                     menuToggle.classList.remove('active');
                     navLinks.classList.remove('active');
                     document.body.classList.remove('no-scroll');
+                    menuToggle.setAttribute('aria-expanded', 'false');
                 });
             });
         }
@@ -141,7 +148,7 @@ const MillionsworthApp = {
         if (!trackHome || !containerWrapper) return;
 
         const gLink = "https://www.google.com/maps/place/Millionsworth+Financial+Services/@19.1468404,73.071481,17z/data=!4m8!3m7!1s0x3be7bfa67020a59f:0x7179da5cf8b879e!8m2!3d19.1468405!4d73.0763519!9m1!1b1!16s%2Fg%2F11y2gzgfqv?entry=ttu&g_ep=EgoyMDI2MDcwNi4wIKXMDSoASAFQAw%3D%3D";
-        const readMoreHTML = `... <a href="${gLink}" target="_blank" class="review-read-more">Read More</a>`;
+        const readMoreHTML = `... <a href="${gLink}" target="_blank" rel="noopener noreferrer" class="review-read-more">Read More</a>`;
 
         const homeReviewData = [
             { name: "Anil Kumar Shrivastava", text: `I am consulting Mr. Vinod right since the start of my investment journey in 2018. In last 5-6 years our relationship has grown multifold and its much more than only “Investment Advisory Role”${readMoreHTML}` },
@@ -242,7 +249,17 @@ const MillionsworthApp = {
     initAccordion() {
         const accordionHeaders = document.querySelectorAll('.accordion-header');
         if (accordionHeaders.length > 0) {
-            accordionHeaders.forEach(header => {
+            accordionHeaders.forEach((header, index) => {
+                const item = header.parentElement;
+                const body = item.querySelector('.accordion-body, .accordion-content');
+                const bodyId = body?.id || `accordion-panel-${index + 1}`;
+
+                if (body) {
+                    body.id = bodyId;
+                    header.setAttribute('aria-controls', bodyId);
+                }
+                header.setAttribute('aria-expanded', item.classList.contains('active') ? 'true' : 'false');
+
                 header.addEventListener('click', () => {
                     const item = header.parentElement;
                     const body = item.querySelector('.accordion-body, .accordion-content');
@@ -250,16 +267,20 @@ const MillionsworthApp = {
                     document.querySelectorAll('.accordion-item').forEach(otherItem => {
                         if (otherItem !== item && otherItem.classList.contains('active')) {
                             otherItem.classList.remove('active');
+                            const otherHeader = otherItem.querySelector('.accordion-header');
                             const otherBody = otherItem.querySelector('.accordion-body, .accordion-content');
+                            if (otherHeader) otherHeader.setAttribute('aria-expanded', 'false');
                             if (otherBody) otherBody.style.maxHeight = null;
                         }
                     });
 
                     if (item.classList.contains('active')) {
                         item.classList.remove('active');
+                        header.setAttribute('aria-expanded', 'false');
                         if (body) body.style.maxHeight = null;
                     } else {
                         item.classList.add('active');
+                        header.setAttribute('aria-expanded', 'true');
                         if (body) body.style.maxHeight = `${body.scrollHeight}px`;
                     }
                 });
@@ -312,6 +333,77 @@ const MillionsworthApp = {
                 statsObserver.observe(counter);
             });
         }
+    },
+
+    /* ==========================================
+       10. AJAX BOOKING FORM (WEB3FORMS)
+       ========================================== */
+    initBookingForm() {
+        const form = document.getElementById('appointment-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const statusDiv = document.getElementById('form-status');
+        const successState = document.getElementById('success-state');
+        const dateInput = document.getElementById('date');
+
+        // Prevent selecting past dates based on user's local time
+        if (dateInput) {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            dateInput.setAttribute('min', `${yyyy}-${mm}-${dd}`);
+        }
+
+        if (!form) return;
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Prepare button for submission state
+            const originalBtnText = submitBtn.innerText;
+            submitBtn.innerText = 'Submitting...';
+            submitBtn.disabled = true;
+            statusDiv.style.display = 'none';
+
+            // Convert FormData to JSON (Web3Forms Recommended API Method)
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+            .then(async (response) => {
+                const jsonResponse = await response.json();
+                if (response.status === 200) {
+                    // Hide form, show success state & clear inputs
+                    form.style.display = 'none';
+                    successState.style.display = 'block';
+                    form.reset();
+                } else {
+                    // Show API error message
+                    statusDiv.style.display = 'block';
+                    statusDiv.style.color = '#d9534f'; 
+                    statusDiv.innerText = jsonResponse.message || 'Something went wrong. Please try again.';
+                }
+            })
+            .catch(error => {
+                // Show Network error message
+                statusDiv.style.display = 'block';
+                statusDiv.style.color = '#d9534f';
+                statusDiv.innerText = 'Network error. Please check your connection and try again.';
+            })
+            .finally(() => {
+                // Restore button state
+                submitBtn.innerText = originalBtnText;
+                submitBtn.disabled = false;
+            });
+        });
     }
 };
 
